@@ -1,43 +1,232 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ページタイトルを変更してください（例：アクセス | カフェ名） -->
-  <title>ページ2 | BAR 宵桜</title>
+  <title>会員登録・ログイン | BAR 宵桜</title>
   <!-- 共通スタイル（ヘッダー・ナビ・フッター） -->
   <link rel="stylesheet" href="../css/common.css">
-  <!-- このページ専用スタイル（style.css に自由に書いてください） -->
+  <!-- このページ専用スタイル -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <!-- ===== ヘッダー（common.css で管理） ===== -->
+  <!-- ===== ヘッダー ===== -->
   <header class="site-header">
     <nav class="site-nav">
       <a href="../index.html" class="nav-logo">BAR <span>宵桜</span></a>
       <ul class="nav-links">
         <li><a href="../index.html">トップ</a></li>
-        <li><a href="../page1/index.html">ページ1</a></li>
-        <li class="active"><a href="index.html">ページ2</a></li>
+        <li><a href="../page1/index.html">走る！</a></li>
+        <li class="active"><a href="index.html" class="nav-page2">ログイン / 登録</a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ===== メインコンテンツ ===== -->
-  <main>
-    <div class="glass-panel" style="max-width: 800px; margin: 40px auto; text-align: center; padding: 40px;">
-      <h1 style="font-family: var(--font-serif); color: #fff; margin-bottom: 20px;">ページ2</h1>
-      <p style="color: var(--color-text-muted);">ここにはコンテンツがありません。自由に追加してください。</p>
+  <main class="auth-page-main">
+
+    <!-- 1. 未ログイン時：ログイン・新規登録フォーム -->
+    <div id="auth-container" style="display: none; width: 100%; max-width: 420px; margin: 40px auto;">
+      <div class="glass-panel auth-card">
+        <div class="auth-tabs">
+          <button id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">ログイン</button>
+          <button id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">新規会員登録</button>
+        </div>
+
+        <div class="auth-form-body">
+          <h2 id="form-action-title" class="auth-form-title">会員ログイン</h2>
+
+          <div id="page2-auth-error" class="alert alert-error" style="display: none;"></div>
+          <div id="page2-auth-success" class="alert alert-success" style="display: none;"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="auth-username">ユーザー名 (Username)</label>
+            <input type="text" id="auth-username" class="form-input" placeholder="3文字以上で入力" autocomplete="username"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="auth-password">暗証番号 (Password)</label>
+            <input type="password" id="auth-password" class="form-input" placeholder="4文字以上で入力"
+              autocomplete="current-password" required>
+          </div>
+
+          <div class="form-group" id="group-confirm-password" style="display: none; margin-bottom: 24px;">
+            <label class="form-label" for="reg-confirm-password">暗証番号 再入力 (Confirm Password)</label>
+            <input type="password" id="reg-confirm-password" class="form-input" placeholder="同じパスワードを再入力"
+              autocomplete="new-password">
+          </div>
+
+          <button id="submit-btn" class="btn-neon btn-neon-accent" onclick="handleAuthSubmit('login')"
+            style="width: 100%; max-width: 100%;">ログイン</button>
+        </div>
+      </div>
     </div>
+
+    <!-- 2. ログイン済：マイページ・会員証ダッシュボード -->
+    <div id="dashboard-container" style="display: none; width: 100%; max-width: 480px; margin: 40px auto;">
+      <div class="glass-panel dashboard-card">
+        <div class="dashboard-header">
+          <div class="badge-wrapper">
+            <span class="member-badge">MEMBER CARD</span>
+          </div>
+          <h2 class="dashboard-title">BAR 宵桜 会員証</h2>
+          <p class="dashboard-welcome">ようこそ、<span id="dashboard-username" class="neon-text-gold">ゲスト</span> 様</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🥃</div>
+            <div class="stat-value" id="dash-play-count">0</div>
+            <div class="stat-label">来店プレイ回数</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏃</div>
+            <div class="stat-value" id="dash-total-distance">0</div>
+            <div class="stat-label">通算走行距離</div>
+          </div>
+        </div>
+
+        <div class="dashboard-actions">
+          <a href="../page1/index.html" class="btn-neon btn-neon-accent"
+            style="text-decoration: none; display: block; max-width: 100%; text-align: center; margin: 10px 0;">走る！</a>
+          <button class="btn-neon btn-neon-secondary" onclick="Auth.logout()"
+            style="width: 100%; max-width: 100%; margin: 10px 0;">ログアウト</button>
+        </div>
+      </div>
+    </div>
+
   </main>
 
-  <!-- ===== フッター（common.css で管理） ===== -->
+  <!-- ===== フッター ===== -->
   <footer class="site-footer">
     <p>&copy; 2026 BAR 宵桜 (Yoizakura)</p>
   </footer>
 
+  <!-- 共通認証スクリプト -->
   <script src="../js/auth.js"></script>
 
+  <!-- ページ専用スクリプト -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ログイン状態を確認
+      const user = window.Auth.getCurrentUser();
+      const authContainer = document.getElementById('auth-container');
+      const dashboardContainer = document.getElementById('dashboard-container');
+
+      if (user) {
+        // ログイン済の場合
+        authContainer.style.display = 'none';
+        dashboardContainer.style.display = 'block';
+
+        document.getElementById('dashboard-username').textContent = user;
+
+        // 個人統計をロード
+        const statsKey = `yoizakura_stats_${user}`;
+        const stats = JSON.parse(localStorage.getItem(statsKey) || '{}');
+
+        document.getElementById('dash-play-count').textContent = (stats.playCount || 0) + ' 回';
+        document.getElementById('dash-total-distance').textContent = Math.floor(stats.totalDistance || 0) + ' m';
+      } else {
+        // 未ログインの場合
+        authContainer.style.display = 'block';
+        dashboardContainer.style.display = 'none';
+
+        // デフォルトでログインタブを表示
+        switchAuthTab('login');
+      }
+    });
+
+    // タブ切り替え
+    function switchAuthTab(mode) {
+      const loginTab = document.getElementById('tab-login');
+      const registerTab = document.getElementById('tab-register');
+      const confirmGroup = document.getElementById('group-confirm-password');
+      const submitBtn = document.getElementById('submit-btn');
+      const formTitle = document.getElementById('form-action-title');
+
+      hideAlerts();
+
+      if (mode === 'login') {
+        loginTab.classList.add('active');
+        registerTab.classList.remove('active');
+        confirmGroup.style.display = 'none';
+        document.getElementById('reg-confirm-password').removeAttribute('required');
+        submitBtn.textContent = 'ログイン';
+        formTitle.textContent = '会員ログイン';
+        submitBtn.setAttribute('onclick', 'handleAuthSubmit("login")');
+      } else {
+        registerTab.classList.add('active');
+        loginTab.classList.remove('active');
+        confirmGroup.style.display = 'block';
+        document.getElementById('reg-confirm-password').setAttribute('required', 'required');
+        submitBtn.textContent = '新規会員登録';
+        formTitle.textContent = '新規会員登録';
+        submitBtn.setAttribute('onclick', 'handleAuthSubmit("register")');
+      }
+    }
+
+    // アラート非表示
+    function hideAlerts() {
+      const errAlert = document.getElementById('page2-auth-error');
+      const succAlert = document.getElementById('page2-auth-success');
+      if (errAlert) errAlert.style.display = 'none';
+      if (succAlert) succAlert.style.display = 'none';
+    }
+
+    // 送信処理
+    function handleAuthSubmit(type) {
+      hideAlerts();
+      const userField = document.getElementById('auth-username');
+      const passField = document.getElementById('auth-password');
+      const errAlert = document.getElementById('page2-auth-error');
+      const succAlert = document.getElementById('page2-auth-success');
+
+      const username = userField.value.trim();
+      const password = passField.value.trim();
+
+      if (!username || !password) {
+        errAlert.textContent = 'ユーザー名とパスワードを入力してください。';
+        errAlert.style.display = 'block';
+        return;
+      }
+
+      if (type === 'register') {
+        const confirmPass = document.getElementById('reg-confirm-password').value.trim();
+        if (password !== confirmPass) {
+          errAlert.textContent = 'パスワードが一致しません。もう一度入力してください。';
+          errAlert.style.display = 'block';
+          return;
+        }
+      }
+
+      try {
+        if (type === 'login') {
+          window.Auth.login(username, password);
+          succAlert.textContent = 'ログインしました！マイページに移動します...';
+          succAlert.style.display = 'block';
+        } else {
+          window.Auth.register(username, password);
+          succAlert.textContent = '会員登録が完了しました！マイページに移動します...';
+          succAlert.style.display = 'block';
+        }
+
+        // ヘッダー表示を更新
+        window.Auth.updateHeaderAuth();
+
+        // リロードしてダッシュボードを表示
+        setTimeout(() => {
+          window.location.reload();
+        }, 800);
+      } catch (e) {
+        errAlert.textContent = e.message;
+        errAlert.style.display = 'block';
+      }
+    }
+  </script>
 </body>
+
 </html>

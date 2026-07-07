@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
   <!-- ページ1専用スタイル -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <!-- ===== ヘッダー ===== -->
@@ -17,14 +19,15 @@
       <a href="../index.html" class="nav-logo">BAR <span>宵桜</span></a>
       <ul class="nav-links">
         <li><a href="../index.html">トップ</a></li>
-        <li class="active"><a href="index.html">ページ1</a></li>
+        <li class="active"><a href="index.html">走る！</a></li>
+        <li><a href="../page2/index.html" class="nav-page2">ログイン / 登録</a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ===== メインコンテンツ ===== -->
   <main>
-    
+
     <!-- タブ切り替えボタン -->
     <div class="tab-container">
       <button class="tab-btn active" onclick="switchTab('game')">🎮 ゲーム</button>
@@ -36,7 +39,7 @@
     <div id="tab-content-game" class="tab-content active">
       <div class="game-wrapper">
         <div class="game-container">
-          
+
           <!-- ゲームキャンバス -->
           <canvas id="game-canvas"></canvas>
 
@@ -66,7 +69,7 @@
           <!-- リザルト画面 -->
           <div id="result-overlay" class="overlay" style="display: none;">
             <h1 class="overlay-title">酔い潰れました</h1>
-            
+
             <div id="fatal-section" class="fatal-container">
               <div class="fatal-label">💀 とどめの一杯 💀</div>
               <div id="fatal-drink-name" class="fatal-name">-</div>
@@ -74,7 +77,8 @@
 
             <div class="score-display">
               <span style="color:var(--color-text-muted); font-size:0.9rem;">今回の走行距離:</span>
-              <span id="final-score" style="font-size:2rem; font-weight:bold; color:var(--color-accent); margin-left:8px; font-family:'Montserrat';">0</span>
+              <span id="final-score"
+                style="font-size:2rem; font-weight:bold; color:var(--color-accent); margin-left:8px; font-family:'Montserrat';">0</span>
               <span style="color:var(--color-accent); font-size:1rem; font-weight:bold;"> m</span>
             </div>
 
@@ -94,8 +98,10 @@
               </table>
             </div>
 
-            <button id="retry-btn" class="btn-neon btn-neon-accent" style="width: 100%; max-width: 320px;">もう一度挑戦する</button>
-            <button class="btn-neon btn-neon-secondary" onclick="switchTab('stats')" style="width: 100%; max-width: 320px;">戦績・ランキングを見る</button>
+            <button id="retry-btn" class="btn-neon btn-neon-accent"
+              style="width: 100%; max-width: 320px;">もう一度挑戦する</button>
+            <button class="btn-neon btn-neon-secondary" onclick="switchTab('stats')"
+              style="width: 100%; max-width: 320px;">戦績・ランキングを見る</button>
           </div>
 
         </div>
@@ -105,7 +111,7 @@
     <!-- ===== タブ2: 戦績とランキング ===== -->
     <div id="tab-content-stats" class="tab-content">
       <div class="stats-grid">
-        
+
         <!-- 左カラム：ランキング -->
         <div class="glass-panel stats-card">
           <h2 class="card-title">🏆 ハイスコアランキング</h2>
@@ -129,7 +135,7 @@
         <!-- 右カラム：個人統計 -->
         <div class="glass-panel stats-card">
           <h2 class="card-title">📊 累計被弾統計 (<span id="stats-user-display">ゲスト</span>)</h2>
-          
+
           <div class="global-summary">
             <div class="summary-item">
               <span class="summary-label">総来店数</span>
@@ -155,7 +161,8 @@
     <!-- ===== タブ3: 図鑑カタログ ===== -->
     <div id="tab-content-catalog" class="tab-content">
       <div style="margin-bottom: 30px; text-align: center;">
-        <h1 style="font-family: var(--font-serif); font-size: 2rem; color: #fff; text-shadow: 0 0 10px rgba(255, 42, 133, 0.4);">
+        <h1
+          style="font-family: var(--font-serif); font-size: 2rem; color: #fff; text-shadow: 0 0 10px rgba(255, 42, 133, 0.4);">
           🍶 宵桜 銘柄図鑑
         </h1>
         <p style="color: var(--color-text-muted); margin-top: 6px;">
@@ -175,7 +182,7 @@
     <div class="glass-panel modal-content" style="position: relative;">
       <button class="modal-close" id="modal-close-btn">&times;</button>
       <h2 class="modal-title">BAR 宵桜 会員証</h2>
-      
+
       <div id="auth-alert" class="alert alert-error" style="display: none;"></div>
 
       <div class="form-group">
@@ -185,7 +192,8 @@
 
       <div class="form-group" style="margin-bottom: 24px;">
         <label class="form-label" for="auth-password">暗証番号 (Password)</label>
-        <input type="password" id="auth-password" class="form-input" placeholder="4文字以上で入力" autocomplete="current-password">
+        <input type="password" id="auth-password" class="form-input" placeholder="4文字以上で入力"
+          autocomplete="current-password">
       </div>
 
       <div class="modal-buttons">
@@ -218,7 +226,7 @@
         abv: 4,
         damage: '微小 (+4%)',
         color: '#00f5d4',
-        image: '../images/cocktail.png',
+        image: '../images/Taiwan beer.png',
         desc: 'すっきり軽快な南国ビール。酔いは軽いが、油断するとジワジワ足元に来る。落下スピードは遅め。'
       },
       {
@@ -227,7 +235,7 @@
         abv: 5,
         damage: '小 (+5%)',
         color: '#ffb703',
-        image: '../images/cocktail.png',
+        image: '../images/beer.png',
         desc: '麦の香りが心地よい定番ジョッキ。適度に酔うので飲みすぎ注意。落下スピードは標準。'
       },
       {
@@ -245,7 +253,7 @@
         abv: 12,
         damage: '中 (+12%)',
         color: '#7209b7',
-        image: '../images/cocktail.png',
+        image: '../images/wine.png',
         desc: '芳醇なブドウの罠。お洒落だがアルコール度は12%と中々に高く、ゲーム中でも被弾しやすい。'
       },
       {
@@ -263,7 +271,7 @@
         abv: 18,
         damage: '中〜高 (+18%)',
         color: '#ff70a6',
-        image: '../images/sake.png',
+        image: '../images/rice wine.png',
         desc: '野生酵母が生み出した強烈な味わいと高めの度数。足取りが一気に重くなる。'
       },
       {
@@ -272,7 +280,7 @@
         abv: 25,
         damage: '高 (+25%)',
         color: '#52b788',
-        image: '../images/whisky.png',
+        image: '../images/Shochu.png',
         desc: 'ロックでガツンと脳天を揺さぶる蒸留酒。非常に速い速度で落下してくる難敵。'
       },
       {
@@ -289,7 +297,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       // 1. スタート画面アクションの構築
       updateStartOverlayActions();
-      
+
       // 2. データテーブルと図鑑の初期構築
       loadLeaderboard();
       loadUserStats();
@@ -327,7 +335,7 @@
         tabName === 'game' ? 'ゲーム' : (tabName === 'stats' ? '戦績' : '図鑑')
       ));
       if (activeBtn) activeBtn.classList.add('active');
-      
+
       const activeContent = document.getElementById(`tab-content-${tabName}`);
       if (activeContent) activeContent.classList.add('active');
 
@@ -383,11 +391,11 @@
         } else {
           window.Auth.register(userField.value.trim(), passField.value.trim());
         }
-        
+
         document.getElementById('auth-modal').style.display = 'none';
         window.Auth.updateHeaderAuth();
         updateStartOverlayActions();
-        
+
         // 最新データを反映
         loadLeaderboard();
         loadUserStats();
@@ -401,9 +409,9 @@
     }
 
     // ゲームオーバーリザルト呼び出し (game.jsからコールバック)
-    window.showResultModal = function(score, hitStats, fatalBlow) {
+    window.showResultModal = function (score, hitStats, fatalBlow) {
       document.getElementById('final-score').textContent = Math.floor(score);
-      
+
       const fatalDiv = document.getElementById('fatal-section');
       if (fatalBlow) {
         document.getElementById('fatal-drink-name').textContent = `${fatalBlow.name} (${fatalBlow.abv}%)`;
@@ -442,7 +450,7 @@
       });
 
       document.getElementById('result-overlay').style.display = 'flex';
-      
+
       // バックグラウンドで戦績データを即時リロード
       loadLeaderboard();
       loadUserStats();
@@ -566,4 +574,5 @@
     }
   </script>
 </body>
+
 </html>

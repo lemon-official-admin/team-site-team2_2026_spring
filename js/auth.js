@@ -70,15 +70,8 @@ const Auth = {
   // ログアウト処理
   logout() {
     localStorage.removeItem(AUTH_KEYS.CURRENT_USER);
-    // ゲームのある page1/index.html または現在のページをリロード
-    const isPage1 = window.location.pathname.includes('page1/');
-    if (isPage1) {
-      window.location.reload();
-    } else {
-      // page1/index.html に戻してリロードさせる
-      const rootPath = window.location.pathname.includes('page2/') ? '../page1/index.html' : 'page1/index.html';
-      window.location.href = rootPath;
-    }
+    // ログアウト時は現在のページをリロードして状態を更新
+    window.location.reload();
   },
 
   // ヘッダーのログイン状態表示を更新
@@ -109,6 +102,12 @@ const Auth = {
 
     navNav.appendChild(navAuth);
 
+    // 動的にナビゲーションリンクのテキストを変更
+    const navPage2 = document.querySelector('.nav-page2');
+    if (navPage2) {
+      navPage2.textContent = user ? 'マイページ' : 'ログイン / 登録';
+    }
+
     // イベントリスナーの付与
     const logoutBtn = document.getElementById('logout-btn');
     if (logoutBtn) {
@@ -126,8 +125,8 @@ const Auth = {
           const authModal = document.getElementById('auth-modal');
           if (authModal) authModal.style.display = 'flex';
         } else {
-          // 違うページにいる場合は page1 に遷移してログインをトリガー
-          const path = window.location.pathname.includes('page2/') ? '../page1/index.html?showLogin=true' : 'page1/index.html?showLogin=true';
+          // 違うページにいる場合は page2 (ログイン・会員登録ページ) に遷移
+          const path = window.location.pathname.includes('page2/') ? 'index.html' : 'page2/index.html';
           window.location.href = path;
         }
       });
