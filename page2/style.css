@@ -1,7 +1,251 @@
 /* ============================================================
    style.css — page2 専用スタイル
-   このファイルに自分のスタイルを自由に書いてください。
-   common.css のスタイルをここで上書きすることもできます。
-
-   【注意】他のページには影響しないので、遠慮なく書いてOKです。
    ============================================================ */
+
+/* センター配置のためのメインコンテナ */
+.auth-page-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 180px); /* ヘッダー・フッター分を引く */
+  padding: 40px 20px;
+}
+
+/* --- カード共通アニメーション --- */
+.auth-card, .dashboard-card {
+  animation: cardFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardFadeIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* --- ログイン・会員登録用のタブ --- */
+.auth-tabs {
+  display: flex;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 30px;
+  gap: 10px;
+}
+
+.auth-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.auth-tab:hover {
+  color: #fff;
+}
+
+.auth-tab.active {
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  text-shadow: 0 0 10px rgba(255, 42, 133, 0.5);
+}
+
+/* --- フォーム内の詳細 --- */
+.auth-form-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: #fff;
+  margin-bottom: 24px;
+  text-align: center;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(255, 42, 133, 0.3);
+}
+
+.form-group {
+  margin-bottom: 20px;
+  animation: fieldFadeIn 0.3s ease forwards;
+}
+
+@keyframes fieldFadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.form-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #fff;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 12px rgba(255, 42, 133, 0.4);
+}
+
+/* --- ダッシュボード (会員証) --- */
+.dashboard-header {
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+
+.badge-wrapper {
+  margin-bottom: 12px;
+}
+
+.member-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  padding: 3px 12px;
+  border-radius: 20px;
+  background-color: rgba(255, 215, 0, 0.05);
+  letter-spacing: 2px;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+}
+
+.dashboard-title {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px rgba(255, 42, 133, 0.5);
+}
+
+.dashboard-welcome {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+.neon-text-gold {
+  color: var(--color-accent);
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+/* --- 統計グリッド --- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 20px 15px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+}
+
+.stat-icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
+}
+
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  letter-spacing: 1px;
+}
+
+/* --- プレミアムネオンボタンのローカル定義 --- */
+.btn-neon {
+  background: transparent;
+  color: #fff;
+  border: 2px solid var(--color-primary);
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  box-shadow: 0 0 15px rgba(255, 42, 133, 0.3);
+  transition: all 0.3s ease;
+  margin: 10px 0;
+  width: 100%;
+  text-align: center;
+  display: block;
+}
+
+.btn-neon:hover {
+  background-color: var(--color-primary);
+  box-shadow: 0 0 20px var(--color-primary), 0 0 35px var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.btn-neon-accent {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.btn-neon-accent:hover {
+  background-color: var(--color-accent);
+  color: #000;
+  box-shadow: 0 0 20px var(--color-accent), 0 0 35px var(--color-accent);
+}
+
+.btn-neon-secondary {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+.btn-neon-secondary:hover {
+  background-color: var(--color-secondary);
+  color: #000;
+  box-shadow: 0 0 20px var(--color-secondary), 0 0 35px var(--color-secondary);
+}
+
+/* スマホ対応 */
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
